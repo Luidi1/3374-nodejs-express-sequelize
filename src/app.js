@@ -1,13 +1,8 @@
 const express = require('express');
+const routes = require('./routes'); //Não precisa passar o index.js, pois é um padrão do JS que pega automático.
 
 const app = express();
+routes(app); //esse app, vai ser o app do index.js
 
-app.use(express.json());
-
-app.get('/teste', (req, res) => {
-  res
-    .status(200)
-    .send({ mensagem: 'boas-vindas à API' });
-});
 
 module.exports = app;
